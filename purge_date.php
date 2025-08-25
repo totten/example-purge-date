@@ -20,6 +20,7 @@ function purge_date_civicrm_config(&$config): void {
  */
 function purge_date_civicrm_install(): void {
   _purge_date_civix_civicrm_install();
+  CRM_Core_DAO::executeQuery('ALTER TABLE civicrm_mailing ADD COLUMN purge_date timestamp NULL DEFAULT NULL');
 }
 
 /**
